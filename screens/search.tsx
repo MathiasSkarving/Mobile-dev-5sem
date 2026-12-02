@@ -1,4 +1,4 @@
-import {Button, Card, Divider, Icon, Searchbar, Text} from 'react-native-paper'
+import {Button, Card, Divider, Icon, Searchbar, Text, useTheme} from 'react-native-paper'
 import {SafeAreaView} from 'react-native-safe-area-context';
 import {DatePickerModal, enGB, registerTranslation} from 'react-native-paper-dates';
 import {useCallback, useEffect, useState} from 'react';
@@ -14,6 +14,7 @@ registerTranslation("en", enGB);
 
 export default function Search() {
     const navigation = useNavigation<NativeStackNavigationProp<CarsStackParamList>>();
+    const theme = useTheme();
 
     const [selectedDateRange, setSelectedDateRange] = useState<DateRange | undefined>(undefined);
     const [datePickerModalVisible, setDatePickerModalVisible] = useState<boolean>(false);
@@ -38,15 +39,15 @@ export default function Search() {
             <View style={{margin: 20, gap: 12}}>
 
                 <View style={{flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 12}}>
-                    <Icon source={"car-side"} size={50} color={"#6750a4"}/>
-                    <Text variant={"titleLarge"} style={{color: "#6750a4", fontWeight: "bold"}}>
+                    <Icon source={"car-side"} size={50} color={theme.colors.primary}/>
+                    <Text variant={"titleLarge"} style={{color: theme.colors.primary, fontWeight: "bold"}}>
                         OG Car Booking
                     </Text>
                 </View>
 
                 <TypewriterSearchbar value={searchQuery} onChangeText={setSearchQuery}/>
 
-                <Card style={{borderColor: "#dddddd"}} onPress={() => setDatePickerModalVisible(true)} mode="outlined">
+                <Card style={{borderColor: theme.colors.outlineVariant}} onPress={() => setDatePickerModalVisible(true)} mode="outlined">
                     <Card.Content>
                         <View style={{flexDirection: "row", alignItems: "center", justifyContent: "space-between"}}>
                             <View style={{flexDirection: "row", gap: 12}}>
