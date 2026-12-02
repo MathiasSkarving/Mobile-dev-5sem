@@ -205,7 +205,7 @@ export default function Checkout({ route, navigation }: CheckoutProps) {
                         {payment === 'processing' ? (
                             <ActivityIndicator size="large" />
                         ) : (
-                            <Icon source="check-circle" size={56} color="#2e7d32" />
+                            <Icon source="check-circle" size={56} color={theme.dark ? '#81c784' : '#2e7d32'} />
                         )}
                         <Text variant="titleMedium">
                             {payment === 'processing' ? 'Processing payment...' : 'Payment successful'}
