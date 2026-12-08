@@ -48,9 +48,9 @@ export default function CarItem({car, onPressDetails, onPressBook, mode}: CarIte
             <Card
                 mode="contained"
                 style={{
-                    borderColor: showPromo ? PROMO.border : "#dddddd",
+                    borderColor: showPromo ? PROMO.border : theme.colors.outlineVariant,
                     borderWidth,
-                    backgroundColor: showPromo ? "#FFFBFE" : undefined,
+                    backgroundColor: showPromo ? theme.colors.surface : undefined,
                 }}
             >
                 {/* Part of the card, so it reads as a label on this car and not a separate ad */}

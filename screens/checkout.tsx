@@ -1,4 +1,4 @@
-import { ActivityIndicator, Button, Card, Dialog, Divider, Icon, List, Portal, Text, } from 'react-native-paper'
+import { ActivityIndicator, Button, Card, Dialog, Divider, Icon, List, Portal, Text, useTheme } from 'react-native-paper'
 import { Alert, Image, ScrollView, StyleSheet, View } from 'react-native'
 import { useEffect, useState } from 'react'
 import { CarsTabScreenProps } from '../navigation/types'
@@ -20,7 +20,7 @@ type PaymentState = 'idle' | 'processing' | 'success'
 const wait = (ms: number) => new Promise(resolve => setTimeout(resolve, ms))
 
 const styles = StyleSheet.create({
-    container: { flex: 1, backgroundColor: '#F5F5F5' },
+    container: { flex: 1 },
     content: {
         padding: 16,
         gap: 16,
@@ -61,6 +61,7 @@ export default function Checkout({ route, navigation }: CheckoutProps) {
     const carName = `${car.make} ${car.model}`
     const carPrice = car.price_per_day
     const db = useDatabase();
+    const theme = useTheme();
 
     // Falls back to today -> tomorrow if no date range was selected
     const startDate = route.params.startDate ? new Date(route.params.startDate) : new Date()
@@ -100,7 +101,7 @@ export default function Checkout({ route, navigation }: CheckoutProps) {
     }, [returnAfterAuth, navigation]);
 
     return (
-        <View style={styles.container}>
+        <View style={[styles.container, { backgroundColor: theme.colors.background }]}>
             <ScrollView contentContainerStyle={styles.content}>
                 <Card mode="outlined">
                     <Card.Content>
@@ -204,7 +205,7 @@ export default function Checkout({ route, navigation }: CheckoutProps) {
                         {payment === 'processing' ? (
                             <ActivityIndicator size="large" />
                         ) : (
-                            <Icon source="check-circle" size={56} color="#2e7d32" />
+                            <Icon source="check-circle" size={56} color={theme.dark ? '#81c784' : '#2e7d32'} />
                         )}
                         <Text variant="titleMedium">
                             {payment === 'processing' ? 'Processing payment...' : 'Payment successful'}

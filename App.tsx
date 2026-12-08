@@ -1,6 +1,19 @@
-import { BottomNavigation, Icon, PaperProvider } from 'react-native-paper';
+import { useColorScheme } from 'react-native';
+import {
+  adaptNavigationTheme,
+  BottomNavigation,
+  Icon,
+  MD3DarkTheme,
+  MD3LightTheme,
+  PaperProvider,
+} from 'react-native-paper';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
-import { CommonActions, NavigationContainer } from '@react-navigation/native';
+import {
+  CommonActions,
+  DarkTheme as NavigationDarkTheme,
+  DefaultTheme as NavigationDefaultTheme,
+  NavigationContainer,
+} from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import Search from './screens/search';
@@ -65,13 +78,25 @@ function BookingsTab() {
 
 const Tab = createBottomTabNavigator<RootTabParamList>();
 
+// Give React Navigation (headers, screen backgrounds) the same colors as Paper
+const { LightTheme: NavigationLight, DarkTheme: NavigationDark } = adaptNavigationTheme({
+  reactNavigationLight: NavigationDefaultTheme,
+  reactNavigationDark: NavigationDarkTheme,
+  materialLight: MD3LightTheme,
+  materialDark: MD3DarkTheme,
+});
+
 export default function App() {
+  const isDark = useColorScheme() === 'dark';
+  const paperTheme = isDark ? MD3DarkTheme : MD3LightTheme;
+  const navigationTheme = isDark ? NavigationDark : NavigationLight;
+
   return (
-    <PaperProvider>
+    <PaperProvider theme={paperTheme}>
       <AuthProvider>
         <DatabaseProvider>
           <SafeAreaProvider style={{ flex: 1 }}>
-            <NavigationContainer>
+            <NavigationContainer theme={navigationTheme}>
               <Tab.Navigator
                 screenOptions={{ headerShown: false }}
                 // Paper's bar keeps the Material look, while React Navigation handles the tabs
