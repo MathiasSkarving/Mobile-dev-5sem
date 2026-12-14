@@ -1,0 +1,43 @@
+name: Stark Web Audit
+run-name: ${{ github.event.inputs.display-title }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      # Used to send this scan's results back to Stark.
+      token:
+        description: "Stark token"
+        required: true
+      # Allows Stark to identify this scan.
+      display-title:
+        description: "Display title"
+        required: true
+
+jobs:
+  accessibility-audit:
+    runs-on: ubuntu-latest
+    name: Accessibility Audit
+    steps:
+      - name: Checkout code
+        id: code-checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - name: Audit
+        id: stark
+        uses: stark-contrast/accessibility-check-action@3.1.0
+        with:
+          token: ${{ github.event.inputs.token }}
+          prebuild: ""
+          setup: "npm ci"
+          build: "npx expo export --platform web"
+          serve: "npx serve dist -l 8081"
+          cleanup: ""
+          wait_time: 5000
+          urls: |-
+            http://localhost:8081
